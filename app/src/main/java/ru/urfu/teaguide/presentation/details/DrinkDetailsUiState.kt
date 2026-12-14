@@ -4,5 +4,6 @@ import ru.urfu.teaguide.domain.model.Drink
 
 data class DrinkDetailsUiState(
     val drink: Drink? = null,
-    val isLoading: Boolean = true
+    val isLoading: Boolean = true,
+    val errorMessage: String? = null
 )

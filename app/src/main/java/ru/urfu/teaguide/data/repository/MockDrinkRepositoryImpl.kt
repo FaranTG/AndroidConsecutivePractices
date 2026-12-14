@@ -5,7 +5,6 @@ import ru.urfu.teaguide.domain.model.DrinkCategory
 import ru.urfu.teaguide.domain.repository.DrinkRepository
 
 class MockDrinkRepositoryImpl : DrinkRepository {
-
     private val mockDrinks = listOf(
         Drink(
             id = 1,
