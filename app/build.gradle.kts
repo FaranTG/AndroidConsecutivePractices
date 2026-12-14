@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -55,6 +56,16 @@ dependencies {
     implementation(libs.coil.network.okhttp)
 
     implementation(libs.androidx.constraintlayout.compose)
+
+    // Network: Retrofit + Kotlinx Serialization + OkHttp
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.okhttp)
+    implementation(libs.kotlinx.serialization.json)
+
+    // Chucker
+    debugImplementation(libs.chucker.library)
+    releaseImplementation(libs.chucker.library.no.op)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

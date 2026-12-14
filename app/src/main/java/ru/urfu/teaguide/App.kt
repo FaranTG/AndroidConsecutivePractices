@@ -5,6 +5,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 import ru.urfu.teaguide.di.mainModule
+import ru.urfu.teaguide.di.networkModule
 
 class App : Application() {
 
@@ -13,7 +14,7 @@ class App : Application() {
         startKoin {
             androidLogger()
             androidContext(this@App)
-            modules(mainModule)
+            modules(networkModule, mainModule)
         }
     }
 }

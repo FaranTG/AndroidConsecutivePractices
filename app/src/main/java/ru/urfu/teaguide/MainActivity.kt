@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinApplication
 import ru.urfu.teaguide.di.mainModule
 import androidx.compose.foundation.layout.WindowInsets
+import ru.urfu.teaguide.di.networkModule
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,17 +80,5 @@ private fun MainAppContent() {
                 }
             }
         )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun MainAppPreview() {
-    KoinApplication(application = {
-        modules(mainModule)
-    }) {
-        TeaGuideTheme {
-            MainAppContent()
-        }
     }
 }

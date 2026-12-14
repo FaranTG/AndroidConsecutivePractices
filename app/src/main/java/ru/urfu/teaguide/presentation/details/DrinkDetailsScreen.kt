@@ -42,6 +42,7 @@ import coil3.compose.AsyncImage
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import ru.urfu.teaguide.domain.model.Drink
+import androidx.compose.material3.Button
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +82,28 @@ fun DrinkDetailsScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator()
+                }
+            }
+
+            uiState.errorMessage != null -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = uiState.errorMessage!!,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Button(
+                        onClick = viewModel::loadDrinkDetails,
+                        modifier = Modifier.padding(top = 16.dp)
+                    ) {
+                        Text(text = "Повторить")
+                    }
                 }
             }
 
